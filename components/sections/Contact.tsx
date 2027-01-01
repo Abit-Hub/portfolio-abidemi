@@ -1,25 +1,22 @@
+import Section from "../layout/Section";
+import Button from "../ui/Button";
+import { site } from "../../lib/data/site";
+
 export default function Contact() {
   return (
-    <section id="contact" className="min-h-screen py-20">
-      <h2 className="text-4xl font-bold mb-8">Get In Touch</h2>
-      <form className="max-w-md">
-        <input
-          type="text"
-          placeholder="Name"
-          className="w-full p-3 mb-4 border"
-        />
-        <input
-          type="email"
-          placeholder="Email"
-          className="w-full p-3 mb-4 border"
-        />
-        <textarea
-          placeholder="Message"
-          className="w-full p-3 mb-4 border"
-          rows={5}
-        />
-        <button className="px-6 py-3 bg-dark text-light">Send Message</button>
-      </form>
-    </section>
+    <Section id="contact" eyebrow="Contact" title="Let's build something.">
+      <p className="text-lg leading-relaxed md:max-w-2xl">
+        I&apos;m open to remote React and React Native roles, product builds through AbitHub, and speaking or workshop
+        invitations. I usually reply within two working days.
+      </p>
+      <div className="mt-10 flex flex-wrap gap-3">
+        {site.email && <Button href={`mailto:${site.email}`}>Email me</Button>}
+        {site.socials.map((s) => (
+          <Button key={s.label} href={s.href} variant="ghost" external>
+            {s.label}
+          </Button>
+        ))}
+      </div>
+    </Section>
   );
 }
