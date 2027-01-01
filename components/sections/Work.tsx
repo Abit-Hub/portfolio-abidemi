@@ -1,19 +1,54 @@
-// import { projects } from ''
-
-import { projects } from "../../lib/data/projects";
+import Link from "next/link";
+import Section from "../layout/Section";
+import { moreWork, projects } from "../../lib/data/projects";
 
 export default function Work() {
   return (
-    <section id="work" className="min-h-screen py-20">
-      <h2 className="text-4xl font-bold mb-12">Selected Work</h2>
-      <div className="grid gap-8">
+    <Section id="work" eyebrow="Selected work" title="Products I've built">
+      <div className="grid gap-6 md:grid-cols-2">
         {projects.map((project) => (
-          <div key={project.slug} className="p-6 border">
-            <h3 className="text-2xl">{project.title}</h3>
-            <p>{project.tagline}</p>
-          </div>
+          <article
+            key={project.slug}
+            className="group flex flex-col rounded-2xl border border-line p-6 transition-colors hover:border-foreground"
+          >
+            <p className="font-mono text-xs uppercase tracking-widest text-muted">
+              {project.category} · {project.year}
+            </p>
+            <h3 className="mt-3 text-2xl font-semibold">
+              <Link href={`/work/${project.slug}`}>
+                {project.title}
+              </Link>
+            </h3>
+            <p className="mt-3 flex-1 leading-relaxed text-muted">{project.summary}</p>
+            <p className="mt-5 font-mono text-xs text-muted">{project.stack.join(" · ")}</p>
+            <div className="mt-5 flex gap-4 text-sm">
+              <Link href={`/work/${project.slug}`} className="underline underline-offset-4">
+                Details
+              </Link>
+              {project.link && (
+                <a href={project.link.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                  {project.link.label}
+                </a>
+              )}
+            </div>
+          </article>
         ))}
       </div>
-    </section>
+      <p className="mt-10 text-muted">
+        More work:{" "}
+        {moreWork.map((item, i) => (
+          <span key={item.title}>
+            {item.href ? (
+              <a href={item.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                {item.title}
+              </a>
+            ) : (
+              item.title
+            )}
+            {i < moreWork.length - 1 ? ", " : "."}
+          </span>
+        ))}
+      </p>
+    </Section>
   );
 }
